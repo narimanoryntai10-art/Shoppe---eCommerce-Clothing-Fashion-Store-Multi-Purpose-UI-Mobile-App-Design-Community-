@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#004CFF" />
+  <title>Shoppe — Сәнді киімдер дүкені</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Desktop Showcase Controls -->
+  <div class="desktop-toolbar">
+    <div class="toolbar-brand">
+      <span class="toolbar-dot"></span>
+      <strong>Shoppe</strong>
+      <span class="toolbar-sub">eCommerce Fashion Mobile App (Қазақша)</span>
+    </div>
+    <button id="frameToggleBtn" class="toolbar-btn" type="button" aria-label="Көру режимін ауыстыру">
+      Толық экран
+    </button>
+  </div>
+
+  <!-- Mobile App Shell -->
+  <div id="appShell" class="app-shell mobile-frame">
+    <!-- Decorative Organic Blue Blobs (Shoppe Signature) -->
+    <div class="bg-blob bg-blob-top" aria-hidden="true"></div>
+    <div class="bg-blob bg-blob-soft" aria-hidden="true"></div>
+
+    <!-- Onboarding / Welcome Screen -->
+    <section id="welcomeScreen" class="welcome-screen" aria-label="Қош келдіңіз">
+      <div class="welcome-content">
+        <div class="shoppe-logo-circle">
+          <svg viewBox="0 0 64 64" width="54" height="54" fill="none" aria-hidden="true">
+            <path d="M18 24C18 16.268 24.268 10 32 10C39.732 10 46 16.268 46 24" stroke="#004CFF" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="12" y="23" width="40" height="31" rx="8" fill="#004CFF"/>
+            <path d="M24 34C24 38.4183 27.5817 42 32 42C36.4183 42 40 38.4183 40 34" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 class="welcome-title">Shoppe</h1>
+        <p class="welcome-subtitle">Сәнді киімдер мен аксессуарлар онлайн дүкені</p>
+        <p class="welcome-desc">
+          Заманауи топтамалар, жедел жеңілдіктер және Kaspi арқылы жылдам төлем — бәрі бір мобильді қосымшада.
+        </p>
+      </div>
+      <div class="welcome-actions">
+        <button id="startAppBtn" class="btn-primary btn-lg" type="button">
+          <span>Бастау</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="welcome-author">Дизайн: Shoppe UI • Әзірлеген: Орынтай Нариман</p>
+      </div>
+    </section>
+
+    <!-- Main App Workspace -->
+    <div id="mainApp" class="main-app hidden">
+      <!-- Top Header -->
+      <header class="app-header">
+        <div class="header-row">
+          <div class="header-brand">
+            <span class="mini-logo" aria-hidden="true">S</span>
+            <div>
+              <h2 id="headerTitle" class="header-title">Дүкен</h2>
+              <p class="header-city">Алматы, Қазақстан</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="themeToggleBtn" class="icon-btn" type="button" title="Түнгі / Күндізгі режим" aria-label="Тақырыпты ауыстыру">
+              <span id="themeIcon">🌙</span>
+            </button>
+            <button id="openVouchersShortcut" class="icon-btn" type="button" title="Промокодтар" aria-label="Промокодтар">
+              🏷️
+            </button>
+          </div>
+        </div>
+        <div id="searchWrap" class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="searchInput"
+            type="search"
+            class="search-input"
+            placeholder="Киім, аяқ киім, сөмке іздеу..."
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="clear-search hidden" type="button" aria-label="Іздеуді тазалау">✕</button>
+        </div>
+      </header>
+
+      <!-- Scrollable Views -->
+      <main class="app-content">
+        <!-- VIEW 1: БАСТЫ (Home) -->
+        <section id="view-home" class="app-view active" aria-label="Басты бет">
+          <!-- Hero Sale Banner -->
+          <div class="hero-banner">
+            <div class="hero-text">
+              <span class="hero-tag">Жаңа маусым • -50%</span>
+              <h3>Үлкен Сатылым</h3>
+              <p>Күзгі-көктемгі сәнді топтамаға арнайы жеңілдік</p>
+              <button id="heroExploreBtn" class="btn-white-sm" type="button">Топтаманы көру</button>
+            </div>
+            <img src="./assets/hero-sale.jpg" alt="Үлкен сатылым сәнді топтама" class="hero-img" />
+          </div>
+
+          <!-- Categories Grid -->
+          <div class="section-head">
+            <h3>Санаттар</h3>
+            <button class="link-btn" data-nav="catalog" type="button">Барлығы →</button>
+          </div>
+          <div id="homeCategories" class="categories-grid"></div>
+
+          <!-- Top Products Stories -->
+          <div class="section-head">
+            <h3>Үздік тауарлар</h3>
+            <span class="section-hint">Трендтегі модельдер</span>
+          </div>
+          <div id="topProductsStrip" class="top-strip"></div>
+
+          <!-- Flash Sale -->
+          <div class="section-head">
+            <div class="flash-title-wrap">
+              <h3>Жедел жеңілдік</h3>
+              <div id="flashTimer" class="flash-timer" aria-label="Жеңілдік таймері">
+                <span id="timerHours">02</span>:<span id="timerMins">45</span>:<span id="timerSecs">18</span>
+              </div>
+            </div>
+            <button class="link-btn" data-nav="catalog" type="button">Көру →</button>
+          </div>
+          <div id="flashSaleGrid" class="products-grid"></div>
+
+          <!-- Just For You -->
+          <div class="section-head">
+            <h3>Сізге арналған</h3>
+            <span class="section-hint">Таңдаулы топтама</span>
+          </div>
+          <div id="justForYouGrid" class="products-grid"></div>
+        </section>
+
+        <!-- VIEW 2: ТАҢДАУЛЫ (Wishlist) -->
+        <section id="view-wishlist" class="app-view" aria-label="Таңдаулы тауарлар">
+          <div class="view-toolbar">
+            <div>
+              <h3>Таңдаулылар</h3>
+              <p id="wishlistCountText" class="muted-text">0 тауар сақталған</p>
+            </div>
+            <button id="addAllWishlistBtn" class="btn-soft-sm" type="button">Барлығын себетке</button>
+          </div>
+          <div id="wishlistGrid" class="products-grid"></div>
+          <div id="wishlistEmpty" class="empty-state hidden">
+            <div class="empty-icon">♡</div>
+            <h4>Таңдаулылар тізімі бос</h4>
+            <p>Ұнаған киімдер мен аксессуарларды жүрекше батырмасымен сақтаңыз.</p>
+            <button class="btn-primary" data-nav="catalog" type="button">Каталогқа өту</button>
+          </div>
+        </section>
+
+        <!-- VIEW 3: КАТАЛОГ (Catalog & Filters) -->
+        <section id="view-catalog" class="app-view" aria-label="Тауарлар каталогы">
+          <div class="filter-bar">
+            <div id="genderChips" class="chip-scroll">
+              <button class="chip active" data-gender="all" type="button">Барлығы</button>
+              <button class="chip" data-gender="women" type="button">Әйелдерге</button>
+              <button class="chip" data-gender="men" type="button">Ерлерге</button>
+              <button class="chip" data-gender="unisex" type="button">Унисекс</button>
+            </div>
+            <div id="categoryChips" class="chip-scroll"></div>
+            <div class="catalog-controls">
+              <select id="sizeFilter" class="select-control" aria-label="Өлшем бойынша сүзгі">
+                <option value="all">Барлық өлшем</option>
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="38">38</option>
+                <option value="40">40</option>
+                <option value="42">42</option>
+              </select>
+              <select id="sortSelect" class="select-control" aria-label="Сұрыптау">
+                <option value="popular">Танымал</option>
+                <option value="price-asc">Арзанырақ</option>
+                <option value="price-desc">Қымбатырақ</option>
+                <option value="discount">Жеңілдік бойынша</option>
+              </select>
+            </div>
+          </div>
+          <p id="catalogCountText" class="muted-text catalog-count"></p>
+          <div id="catalogGrid" class="products-grid"></div>
+          <div id="catalogEmpty" class="empty-state hidden">
+            <div class="empty-icon">🔍</div>
+            <h4>Тауар табылмады</h4>
+            <p>Іздеу сөзін немесе сүзгі параметрлерін өзгертіп көріңіз.</p>
+            <button id="resetFiltersBtn" class="btn-soft-sm" type="button">Сүзгіні тазалау</button>
+          </div>
+        </section>
+
+        <!-- VIEW 4: СЕБЕТ (Cart) -->
+        <section id="view-cart" class="app-view" aria-label="Себет">
+          <div id="cartContent" class="cart-content">
+            <!-- Delivery Address Card -->
+            <div class="address-card">
+              <div class="address-head">
+                <div>
+                  <span class="address-label">Жеткізу мекенжайы</span>
+                  <p id="addressText" class="address-val">Алматы қ., Достық даңғылы, 105, 24-пәтер</p>
+                </div>
+                <button id="editAddressBtn" class="edit-pill" type="button">Өзгерту</button>
+              </div>
+              <div id="addressEditBox" class="address-edit hidden">
+                <input id="addressInput" type="text" class="text-input" value="Алматы қ., Достық даңғылы, 105, 24-пәтер" />
+                <button id="saveAddressBtn" class="btn-primary btn-sm" type="button">Сақтау</button>
+              </div>
+            </div>
+
+            <!-- Cart Items -->
+            <div id="cartItemsList" class="cart-list"></div>
+
+            <!-- Promo Code -->
+            <div class="promo-card">
+              <label for="promoInput" class="promo-label">Промокод (мысалы: SHOPPE15 немесе NEW20)</label>
+              <div class="promo-row">
+                <input id="promoInput" type="text" class="text-input" placeholder="Промокод енгізіңіз" />
+                <button id="applyPromoBtn" class="btn-soft-sm" type="button">Қолдану</button>
+              </div>
+              <p id="promoFeedback" class="promo-feedback"></p>
+            </div>
+
+            <!-- Payment & Summary -->
+            <div class="summary-card">
+              <div class="summary-row">
+                <span>Тауарлар сомасы</span>
+                <strong id="subtotalVal">0 ₸</strong>
+              </div>
+              <div class="summary-row">
+                <span>Промокод жеңілдігі</span>
+                <strong id="discountVal" class="discount-text">-0 ₸</strong>
+              </div>
+              <div class="summary-row">
+                <span>Жеткізу</span>
+                <strong id="shippingVal">Тегін</strong>
+              </div>
+              <div class="summary-total">
+                <span>Жалпы төлем</span>
+                <strong id="totalVal">0 ₸</strong>
+              </div>
+              <button id="checkoutOpenBtn" class="btn-primary btn-lg" type="button">Тапсырыс беру</button>
+            </div>
+          </div>
+
+          <div id="cartEmpty" class="empty-state hidden">
+            <div class="empty-icon">🛍️</div>
+            <h4>Себетіңіз бос</h4>
+            <p>Сәнді тауарларды себетке қосып, жеңілдікпен тапсырыс беріңіз.</p>
+            <button class="btn-primary" data-nav="catalog" type="button">Сатып алуды бастау</button>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ПРОФИЛЬ (Profile, Orders, Vouchers) -->
+        <section id="view-profile" class="app-view" aria-label="Пайдаланушы профилі">
+          <div class="profile-card">
+            <div class="avatar-circle">ОН</div>
+            <div class="profile-info">
+              <h3>Орынтай Нариман</h3>
+              <p>nariman.oryntai@shoppe.kz • Алматы</p>
+            </div>
+            <span class="vip-badge">VIP</span>
+          </div>
+
+          <!-- Order Status Tabs -->
+          <div class="section-head">
+            <h3>Менің тапсырыстарым</h3>
+          </div>
+          <div id="orderStatusTabs" class="chip-scroll">
+            <button class="chip active" data-order-status="all" type="button">Барлығы</button>
+            <button class="chip" data-order-status="to_pay" type="button">Төлеуге</button>
+            <button class="chip" data-order-status="shipping" type="button">Жолда</button>
+            <button class="chip" data-order-status="to_review" type="button">Бағалауға</button>
+          </div>
+          <div id="ordersList" class="orders-list"></div>
+
+          <!-- Active Vouchers -->
+          <div class="section-head">
+            <h3>Белсенді купондар</h3>
+          </div>
+          <div id="vouchersList" class="vouchers-list"></div>
+
+          <!-- Settings -->
+          <div class="section-head">
+            <h3>Баптаулар</h3>
+          </div>
+          <div class="settings-card">
+            <div class="setting-row">
+              <div>
+                <strong>Күндізгі / Түнгі тақырып</strong>
+                <p class="muted-text">Интерфейс түсін ауыстыру</p>
+              </div>
+              <button id="profileThemeBtn" class="btn-soft-sm" type="button">Ауыстыру</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Демо деректерді қалпына келтіру</strong>
+                <p class="muted-text">Бастапқы себет пен тапсырыстарды қайтару</p>
+              </div>
+              <button id="resetDemoBtn" class="btn-soft-sm" type="button">Қалпына келтіру</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="bottom-nav" aria-label="Негізгі мәзір">
+        <button class="nav-btn active" data-nav="home" type="button">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span>Басты</span>
+        </button>
+        <button class="nav-btn" data-nav="wishlist" type="button">
+          <span class="nav-icon" aria-hidden="true">♡</span>
+          <span>Таңдаулы</span>
+          <span id="wishlistBadge" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-btn" data-nav="catalog" type="button">
+          <span class="nav-icon" aria-hidden="true">⊞</span>
+          <span>Каталог</span>
+        </button>
+        <button class="nav-btn" data-nav="cart" type="button">
+          <span class="nav-icon" aria-hidden="true">🛍️</span>
+          <span>Себет</span>
+          <span id="cartBadge" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-btn" data-nav="profile" type="button">
+          <span class="nav-icon" aria-hidden="true">👤</span>
+          <span>Профиль</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-sheet">
+        <button id="closeProductModal" class="modal-close" type="button" aria-label="Жабу">✕</button>
+        <div class="modal-img-wrap">
+          <img id="modalImg" src="" alt="" />
+          <span id="modalDiscountBadge" class="discount-badge hidden"></span>
+        </div>
+        <div class="modal-body">
+          <div class="modal-top-meta">
+            <span id="modalCategory" class="modal-cat"></span>
+            <span id="modalRating" class="modal-rating"></span>
+          </div>
+          <h3 id="modalTitle"></h3>
+          <div class="modal-prices">
+            <strong id="modalPrice" class="price-now"></strong>
+            <span id="modalOldPrice" class="price-old hidden"></span>
+          </div>
+          <p id="modalDesc" class="modal-desc"></p>
+
+          <div class="variant-group">
+            <span class="variant-label">Түсі: <strong id="selectedColorName"></strong></span>
+            <div id="modalColors" class="color-dots"></div>
+          </div>
+
+          <div class="variant-group">
+            <span class="variant-label">Өлшемі:</span>
+            <div id="modalSizes" class="size-pills"></div>
+          </div>
+
+          <div class="modal-reviews">
+            <h4>Тұтынушы пікірлері</h4>
+            <div id="modalReviewsList"></div>
+          </div>
+
+          <div class="modal-footer-actions">
+            <button id="modalWishlistBtn" class="btn-icon-outline" type="button" aria-label="Таңдаулыға қосу">♡</button>
+            <button id="modalAddCartBtn" class="btn-soft-lg" type="button">Себетке қосу</button>
+            <button id="modalBuyNowBtn" class="btn-primary btn-lg" type="button">Сатып алу</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-sheet checkout-sheet">
+        <button id="closeCheckoutModal" class="modal-close" type="button" aria-label="Жабу">✕</button>
+        <h3 id="checkoutTitle">Тапсырысты рәсімдеу</h3>
+        <p class="muted-text">Төлем тәсілін таңдап, тапсырысты растаңыз</p>
+
+        <div class="payment-methods">
+          <label class="pay-option">
+            <input type="radio" name="payMethod" value="Kaspi QR / Gold" checked />
+            <span>🔵 Kaspi QR / Kaspi Gold</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payMethod" value="Банк картасы (Visa/MC)" />
+            <span>💳 Банк картасы (Visa / Mastercard)</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payMethod" value="Қолма-қол (жеткізу кезінде)" />
+            <span>💵 Қолма-қол (курьерге төлеу)</span>
+          </label>
+        </div>
+
+        <div class="checkout-summary-box">
+          <div class="summary-row">
+            <span>Жеткізу мекенжайы:</span>
+            <strong id="checkoutAddressPreview"></strong>
+          </div>
+          <div class="summary-total">
+            <span>Төленетін сома:</span>
+            <strong id="checkoutTotalPreview"></strong>
+          </div>
+        </div>
+
+        <button id="confirmOrderBtn" class="btn-primary btn-lg" type="button">Төлемді растау</button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

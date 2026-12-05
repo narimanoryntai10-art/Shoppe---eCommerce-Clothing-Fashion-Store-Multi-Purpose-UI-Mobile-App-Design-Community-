@@ -1,0 +1,12 @@
+{
+  "name": "shoppe-fashion-store-mobile-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shoppe - eCommerce Clothing Fashion Store Multi Purpose UI Mobile App (Kazakh edition)",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "start": "python3 -m http.server 8080"
+  },
+  "author": "Орынтай Нариман Серікұлы",
+  "license": "MIT"
+}

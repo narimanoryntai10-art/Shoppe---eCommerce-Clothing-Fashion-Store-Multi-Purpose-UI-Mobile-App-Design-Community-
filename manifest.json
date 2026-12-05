@@ -1,0 +1,10 @@
+{
+  "name": "Shoppe — Сәнді киімдер дүкені",
+  "short_name": "Shoppe",
+  "description": "Shoppe eCommerce Clothing Fashion Store мобильді веб-қосымшасы (қазақ тілінде)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#004CFF",
+  "lang": "kk"
+}
