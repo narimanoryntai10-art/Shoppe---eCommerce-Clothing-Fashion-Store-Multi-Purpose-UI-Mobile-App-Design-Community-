@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F9FD"/>
+      <stop offset="100%" stop-color="#ECEFF7"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="358" rx="68" ry="12" fill="#D5DAE8" opacity="0.65"/>
+  <!-- Strap Top & Bottom -->
+  <rect x="164" y="42" width="72" height="90" rx="10" fill="url(#steel)" stroke="#64748B" stroke-width="2"/>
+  <rect x="164" y="268" width="72" height="82" rx="10" fill="url(#steel)" stroke="#64748B" stroke-width="2"/>
+  <line x1="164" y1="72" x2="236" y2="72" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="164" y1="102" x2="236" y2="102" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="164" y1="298" x2="236" y2="298" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="164" y1="324" x2="236" y2="324" stroke="#94A3B8" stroke-width="2"/>
+  <!-- Crown -->
+  <rect x="282" y="186" width="14" height="28" rx="4" fill="#64748B"/>
+  <!-- Watch Case -->
+  <circle cx="200" cy="200" r="88" fill="url(#steel)" stroke="#475569" stroke-width="3"/>
+  <circle cx="200" cy="200" r="72" fill="#0F265C"/>
+  <!-- Hour Markers -->
+  <line x1="200" y1="138" x2="200" y2="148" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="200" y1="252" x2="200" y2="262" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="138" y1="200" x2="148" y2="200" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="252" y1="200" x2="262" y2="200" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Hands -->
+  <line x1="200" y1="200" x2="200" y2="156" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="200" y1="200" x2="236" y2="184" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="200" cy="200" r="5" fill="#FFFFFF"/>
+</svg>

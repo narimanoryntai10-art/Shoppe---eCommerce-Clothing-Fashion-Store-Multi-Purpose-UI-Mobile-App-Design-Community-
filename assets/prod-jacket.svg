@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F9FD"/>
+      <stop offset="100%" stop-color="#ECEFF7"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6D5BE"/>
+      <stop offset="100%" stop-color="#CBB394"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="356" rx="108" ry="14" fill="#D5DAE8" opacity="0.65"/>
+  <!-- Trench Coat Silhouette -->
+  <path d="M150 74 L176 62 L224 62 L250 74 L298 124 L274 148 L254 128 L266 336 L134 336 L146 128 L126 148 L102 124 Z" fill="url(#coat)" stroke="#B59B7B" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Lapels -->
+  <path d="M176 62 L200 132 L162 118 Z" fill="#D5C0A4" stroke="#B59B7B" stroke-width="2"/>
+  <path d="M224 62 L200 132 L238 118 Z" fill="#D5C0A4" stroke="#B59B7B" stroke-width="2"/>
+  <!-- Inner Collar Accent -->
+  <path d="M178 62 Q200 84 222 62 Z" fill="#1E293B"/>
+  <!-- Belt -->
+  <rect x="142" y="182" width="116" height="14" rx="4" fill="#B59B7B"/>
+  <rect x="188" y="180" width="20" height="18" rx="3" fill="none" stroke="#5C4B37" stroke-width="3"/>
+  <!-- Buttons -->
+  <circle cx="182" cy="148" r="4.5" fill="#5C4B37"/>
+  <circle cx="218" cy="148" r="4.5" fill="#5C4B37"/>
+  <circle cx="182" cy="222" r="4.5" fill="#5C4B37"/>
+  <circle cx="218" cy="222" r="4.5" fill="#5C4B37"/>
+  <circle cx="182" cy="256" r="4.5" fill="#5C4B37"/>
+  <circle cx="218" cy="256" r="4.5" fill="#5C4B37"/>
+</svg>
